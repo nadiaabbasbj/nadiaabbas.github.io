@@ -1,271 +1,437 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="DevOps, Test Automation and AI Engineering portfolio.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Nadia Abbas — DevOps, Test Automation and Agentic AI. Engineering reliable CI/CD, Python automation and intelligent workflows.">
+  <meta property="og:title" content="Nadia Abbas | DevOps & Test Automation Engineer">
+  <meta property="og:description" content="DevOps, test automation and agentic AI engineering portfolio.">
+  <meta property="og:type" content="website">
   <title>Nadia Abbas | DevOps & Test Automation Engineer</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --panel: #111c30;
-      --text: #e8eef8;
-      --muted: #9cabc0;
-      --accent: #60a5fa;
-      --border: #263650;
+      color-scheme: dark;
+      --bg: #0b1020;
+      --bg-soft: #10182b;
+      --panel: rgba(18, 29, 49, .82);
+      --panel-strong: #14213a;
+      --text: #edf3ff;
+      --muted: #a7b5ca;
+      --muted-2: #8192ad;
+      --line: rgba(164, 184, 214, .16);
+      --accent: #79b8ff;
+      --accent-2: #86ead2;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+      --radius: 20px;
+      --max: 1120px;
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
     body {
       margin: 0;
-      background: var(--bg);
+      background:
+        radial-gradient(900px 500px at 85% -8%, rgba(66, 122, 196, .18), transparent 60%),
+        radial-gradient(800px 450px at -10% 18%, rgba(61, 190, 167, .10), transparent 58%),
+        var(--bg);
       color: var(--text);
-      font-family: Inter, Arial, sans-serif;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
-
-    .container { max-width: 1000px; margin: auto; padding: 0 24px; }
-
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--border);
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 4px; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(11, 16, 32, .78);
+      border-bottom: 1px solid var(--line);
     }
-
-    nav a, a { color: var(--accent); text-decoration: none; }
-    nav .brand { color: var(--text); font-weight: 700; }
-    nav .links { display: flex; gap: 20px; font-size: 14px; }
-
-    .hero { padding: 90px 0 65px; }
-
-    .eyebrow {
-      color: var(--accent);
-      font-size: 13px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+    .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 750; letter-spacing: -.02em; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(121,184,255,.25), rgba(134,234,210,.16));
+      border: 1px solid rgba(134,234,210,.28); color: var(--accent-2); font-size: 13px;
     }
+    .nav-links { display: flex; align-items: center; gap: 26px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { color: #071323 !important; background: var(--accent-2); padding: 9px 15px; border-radius: 999px; font-weight: 700; }
+    .hero { padding: 94px 0 76px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(260px, .75fr); gap: 52px; align-items: center; }
+    .eyebrow { color: var(--accent-2); text-transform: uppercase; letter-spacing: .16em; font-size: 11px; font-weight: 800; }
+    h1 { margin: 18px 0 20px; font-size: clamp(42px, 6vw, 72px); letter-spacing: -.055em; line-height: 1.04; max-width: 800px; }
+    .gradient-text { background: linear-gradient(100deg, #f1f6ff 10%, #9acbff 60%, #91ead5 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { max-width: 720px; color: var(--muted); font-size: 18px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 30px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 18px; border-radius: 999px; border: 1px solid transparent; font-size: 14px; font-weight: 750; transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--accent-2); color: #071722; }
+    .button-secondary { border-color: var(--line); background: rgba(255,255,255,.025); color: var(--text); }
+    .button-secondary:hover { border-color: rgba(121,184,255,.55); background: rgba(121,184,255,.07); }
+    .hero-card { border: 1px solid var(--line); border-radius: 24px; padding: 26px; background: linear-gradient(160deg, rgba(25,41,68,.92), rgba(15,24,42,.86)); box-shadow: var(--shadow); }
+    .hero-card-label { color: var(--muted-2); font-size: 11px; text-transform: uppercase; letter-spacing: .14em; font-weight: 800; }
+    .hero-card h2 { font-size: 23px; line-height: 1.25; letter-spacing: -.03em; margin: 12px 0 8px; }
+    .hero-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .focus-list { display: grid; gap: 13px; margin-top: 22px; }
+    .focus-item { display: flex; gap: 11px; align-items: center; color: #dce8f8; font-size: 13px; }
+    .focus-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 16px rgba(134,234,210,.55); flex: 0 0 auto; }
+    .quick-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding-bottom: 64px; }
+    .fact { border: 1px solid var(--line); border-radius: 15px; padding: 16px 18px; background: rgba(255,255,255,.025); }
+    .fact strong { display: block; font-size: 16px; letter-spacing: -.02em; }
+    .fact span { display: block; margin-top: 3px; color: var(--muted-2); font-size: 12px; }
+    section { padding: 72px 0; border-top: 1px solid var(--line); }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 28px; }
+    .section-kicker { color: var(--accent-2); font-size: 11px; text-transform: uppercase; letter-spacing: .16em; font-weight: 800; }
+    h2.section-title { margin: 8px 0 0; font-size: clamp(29px, 4vw, 42px); letter-spacing: -.045em; line-height: 1.15; }
+    .section-lead { max-width: 600px; color: var(--muted); margin: 0; font-size: 15px; }
+    .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; }
+    .about-panel, .detail-panel, .project-card, .experience-card, .education-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+    .about-panel { padding: 28px; }
+    .about-panel p { margin: 0 0 15px; color: var(--muted); }
+    .about-panel p:last-child { margin-bottom: 0; }
+    .detail-panel { padding: 26px; }
+    .detail-panel h3 { margin: 0 0 16px; font-size: 16px; }
+    .detail-row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 13px; }
+    .detail-row span:first-child { color: var(--muted-2); }
+    .detail-row span:last-child { text-align: right; color: var(--text); font-weight: 600; }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+    .project-card { position: relative; overflow: hidden; padding: 25px; transition: transform .2s ease, border-color .2s ease; }
+    .project-card:hover { transform: translateY(-4px); border-color: rgba(121,184,255,.42); }
+    .project-number { display: inline-flex; color: var(--accent-2); font-size: 11px; font-weight: 800; letter-spacing: .13em; }
+    .project-card h3 { margin: 13px 0 9px; font-size: 19px; line-height: 1.3; letter-spacing: -.02em; }
+    .project-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .tags, .skill-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tags { margin-top: 19px; }
+    .tag { border: 1px solid rgba(121,184,255,.19); border-radius: 999px; padding: 5px 10px; color: #c6d9f3; background: rgba(121,184,255,.055); font-size: 11px; font-weight: 650; }
+    .privacy-note { margin: 20px 0 0; color: var(--muted-2); font-size: 12px; }
+    .experience-list { display: grid; gap: 16px; }
+    .experience-card { padding: 25px 27px; }
+    .experience-top { display: flex; justify-content: space-between; gap: 20px; align-items: start; }
+    .experience-card h3 { margin: 0; font-size: 19px; letter-spacing: -.02em; }
+    .company { color: var(--accent-2); font-size: 14px; font-weight: 700; margin-top: 3px; }
+    .meta { color: var(--muted-2); font-size: 12px; text-align: right; white-space: nowrap; }
+    .experience-card ul { margin: 18px 0 0; padding-left: 19px; color: var(--muted); font-size: 14px; }
+    .experience-card li { padding-left: 5px; margin: 8px 0; }
+    .experience-card li::marker { color: var(--accent-2); }
+    .skills-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .skill-group { border: 1px solid var(--line); background: var(--panel); border-radius: 17px; padding: 22px; }
+    .skill-group h3 { margin: 0 0 15px; font-size: 15px; }
+    .skill-cloud .tag { font-size: 12px; padding: 6px 11px; }
+    .education-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+    .education-card { padding: 24px; }
+    .education-card h3 { margin: 0 0 7px; font-size: 17px; line-height: 1.35; }
+    .education-card .degree { color: var(--accent-2); font-size: 14px; font-weight: 700; }
+    .education-card p { color: var(--muted-2); margin: 8px 0 0; font-size: 13px; }
+    .contact-box { display: flex; justify-content: space-between; align-items: center; gap: 24px; border: 1px solid rgba(134,234,210,.22); border-radius: 24px; padding: 32px; background: linear-gradient(120deg, rgba(27,65,75,.38), rgba(18,29,49,.85)); }
+    .contact-box h2 { margin: 0 0 8px; font-size: 29px; letter-spacing: -.04em; }
+    .contact-box p { max-width: 600px; margin: 0; color: var(--muted); font-size: 14px; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0 34px; color: var(--muted-2); font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a:hover { color: var(--text); }
 
-    h1 { font-size: clamp(38px, 7vw, 64px); line-height: 1.1; margin: 18px 0; }
-    h2 { font-size: 28px; margin-bottom: 12px; }
-    h3 { margin-top: 0; }
-
-    .intro { max-width: 720px; color: var(--muted); font-size: 18px; }
-
-    .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-
-    .button {
-      display: inline-block;
-      padding: 11px 18px;
-      border-radius: 8px;
-      background: var(--accent);
-      color: #071323;
-      font-weight: 700;
+    @media (max-width: 800px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 70px; }
+      .hero-card { max-width: 560px; }
+      .quick-facts { grid-template-columns: repeat(2, 1fr); }
+      .section-heading { display: block; }
+      .section-lead { margin-top: 12px; }
     }
-
-    .button.secondary {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
+    @media (max-width: 620px) {
+      .container { width: min(100% - 30px, var(--max)); }
+      .nav { align-items: flex-start; flex-direction: column; padding: 14px 0; gap: 12px; }
+      .nav-links { width: 100%; gap: 17px; flex-wrap: wrap; font-size: 12px; }
+      .nav-cta { padding: 6px 10px; }
+      .hero { padding: 58px 0 50px; }
+      .hero-copy { font-size: 16px; }
+      .quick-facts { padding-bottom: 46px; }
+      section { padding: 54px 0; }
+      .projects-grid, .skills-layout, .education-grid { grid-template-columns: 1fr; }
+      .experience-top { display: block; }
+      .meta { text-align: left; margin-top: 7px; white-space: normal; }
+      .experience-card { padding: 21px; }
+      .contact-box { display: block; padding: 25px; }
+      .contact-box .button { margin-top: 20px; }
+      .footer-inner { flex-direction: column; }
     }
-
-    section { padding: 45px 0; border-top: 1px solid var(--border); }
-    .section-intro { color: var(--muted); max-width: 700px; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      margin-top: 24px;
-    }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-    }
-
-    .card p, .muted { color: var(--muted); }
-
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .tag {
-      border: 1px solid var(--border);
-      color: #c9d8ee;
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-size: 12px;
-    }
-
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    footer {
-      padding: 35px 0;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      font-size: 14px;
-    }
-
-    @media (max-width: 650px) {
-      .grid { grid-template-columns: 1fr; }
-      nav { align-items: flex-start; gap: 15px; flex-direction: column; }
-      nav .links { flex-wrap: wrap; gap: 14px; }
-      .hero { padding-top: 60px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <nav>
-      <a class="brand" href="#">Nadia Abbas </a>
-      <div class="links">
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Nadia Abbas home">
+        <span class="brand-mark">NA</span>
+        <span>Nadia Abbas</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
+        <a href="#education">Education</a>
+        <a class="nav-cta" href="#contact">Get in touch</a>
+      </nav>
+    </div>
+  </header>
 
-    <header class="hero">
-      <div class="eyebrow">DevOps · Test Automation · Agentic AI</div>
-      <h1>Building reliable systems through automation and intelligent engineering.</h1>
-      <p class="intro">
-        I'm an R&D Automation & DevOps Engineer with 5+ years of
-        engineering experience, currently completing a Master's in
-        Artificial Intelligence. I focus on CI/CD, Python automation,
-        test engineering, cloud infrastructure and intelligent workflows.
-      </p>
-      <div class="buttons">
-        <a class="button" href="#projects">Explore my projects</a>
-        <a class="button secondary" href="https://github.com/nadiaabbasbj/">GitHub</a>
-        <a class="button secondary" href="https://www.linkedin.com/in/https://www.linkedin.com/in/nadia-abbas-ai//">LinkedIn</a>
-      </div>
-    </header>
-
-    <section id="about">
-      <h2>About me</h2>
-      <p class="section-intro">
-        My engineering work combines DevOps practices, software test
-        automation and Python development. I enjoy building systems that
-        reduce manual effort, improve reliability and make engineering
-        workflows more efficient. I'm particularly interested in applying
-        agentic AI and multi-tool orchestration to real-world automation.
-      </p>
-    </section>
-
-    <section id="projects">
-      <h2>Selected engineering projects</h2>
-      <p class="section-intro">
-        A selection of engineering initiatives and technical work.
-        Proprietary implementation details are intentionally excluded.
-      </p>
-
-      <div class="grid">
-        <article class="card">
-          <h3>Agentic DevOps Automation</h3>
-          <p>
-            Developed a Python-based agentic automation framework using
-            multi-tool orchestration to analyse pipeline executions,
-            identify failures and support troubleshooting.
-          </p>
-          <div class="tags">
-            <span class="tag">Python</span>
-            <span class="tag">Agentic AI</span>
-            <span class="tag">Azure DevOps</span>
-            <span class="tag">Orchestration</span>
+  <main id="home">
+    <div class="container">
+      <section class="hero" style="border-top:0">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">DevOps · Test Automation · Agentic AI</div>
+            <h1>Engineering <span class="gradient-text">reliable systems</span> through automation.</h1>
+            <p class="hero-copy">
+              I'm Nadia Abbas, an R&amp;D Automation &amp; DevOps Engineer focused on CI/CD,
+              Python-based automation, software quality and intelligent engineering workflows.
+              I build practical solutions that improve reliability, reduce repetitive work
+              and make delivery processes more efficient.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#projects">Explore projects <span aria-hidden="true">↗</span></a>
+              <a class="button button-secondary" href="https://github.com/nadiaabbasbj/" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="button button-secondary" href="https://www.linkedin.com/in/nadia-abbas-ai/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
           </div>
-        </article>
+          <aside class="hero-card" aria-label="Professional focus">
+            <div class="hero-card-label">Professional focus</div>
+            <h2>DevOps, quality engineering &amp; intelligent automation</h2>
+            <p>Bringing software delivery, test engineering and AI-enabled workflows together.</p>
+            <div class="focus-list">
+              <div class="focus-item"><span class="focus-dot"></span> CI/CD &amp; infrastructure automation</div>
+              <div class="focus-item"><span class="focus-dot"></span> Python &amp; test automation</div>
+              <div class="focus-item"><span class="focus-dot"></span> Agentic workflows &amp; orchestration</div>
+              <div class="focus-item"><span class="focus-dot"></span> Cloud &amp; engineering tooling</div>
+            </div>
+          </aside>
+        </div>
+      </section>
 
-        <article class="card">
-          <h3>Azure DevOps Agent Health Dashboard</h3>
-          <p>
-            Built a live dashboard to provide visibility into Azure
-            DevOps agent health and status, using a locally hosted
-            Python and Flask application with HTTPS.
-          </p>
-          <div class="tags">
-            <span class="tag">Python</span>
-            <span class="tag">Flask</span>
-            <span class="tag">Azure DevOps</span>
-            <span class="tag">HTTPS</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <h3>CSCL Phase Sync Test Automation</h3>
-          <p>
-            Developed an orchestrated end-to-end testing workflow using
-            Python and LabVIEW to automate phase-sync testing and
-            reduce manual test execution.
-          </p>
-          <div class="tags">
-            <span class="tag">Python</span>
-            <span class="tag">LabVIEW</span>
-            <span class="tag">Test Automation</span>
-            <span class="tag">Orchestration</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <h3>CI/CD & Test Automation</h3>
-          <p>
-            Maintain and improve Python/pytest-based test suites,
-            manage changes through Git and validate automated test
-            execution through Azure DevOps pipelines.
-          </p>
-          <div class="tags">
-            <span class="tag">pytest</span>
-            <span class="tag">Git</span>
-            <span class="tag">Python</span>
-            <span class="tag">CI/CD</span>
-          </div>
-        </article>
+      <div class="quick-facts" aria-label="Professional highlights">
+        <div class="fact"><strong>5+ years</strong><span>Engineering &amp; automation</span></div>
+        <div class="fact"><strong>DevOps</strong><span>CI/CD &amp; infrastructure</span></div>
+        <div class="fact"><strong>Python</strong><span>Automation &amp; tooling</span></div>
+        <div class="fact"><strong>Agentic AI</strong><span>Multi-tool orchestration</span></div>
       </div>
-    </section>
 
-    <section id="skills">
-      <h2>Technical skills</h2>
-      <div class="skills">
-        <span class="tag">Python</span>
-        <span class="tag">Azure DevOps</span>
-        <span class="tag">AWS</span>
-        <span class="tag">Terraform</span>
-        <span class="tag">Ansible</span>
-        <span class="tag">Docker</span>
-        <span class="tag">pytest</span>
-        <span class="tag">LabVIEW</span>
-        <span class="tag">Flask</span>
-        <span class="tag">Git</span>
-        <span class="tag">CI/CD</span>
-        <span class="tag">Agentic AI</span>
-        <span class="tag">Test Automation</span>
+      <section id="about">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">About</div>
+            <h2 class="section-title">A practical, automation-first engineer.</h2>
+          </div>
+          <p class="section-lead">I work across DevOps, software testing and automation, with an interest in applying AI to real engineering problems.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-panel">
+            <p>My experience spans R&amp;D automation, DevOps workflows, software test automation and freelance engineering engagements. I work with tools and technologies such as Azure DevOps, Python, pytest, Ansible, Git, LabVIEW and CI/CD platforms.</p>
+            <p>I enjoy turning time-consuming engineering tasks into repeatable workflows—from pipeline diagnostics and agent monitoring to orchestrated test execution. More recently, my work has also included Python-based agentic automation that coordinates multiple tools to support troubleshooting.</p>
+            <p>My academic background is in Artificial Intelligence and Computer Science. I'm interested in opportunities where DevOps, cloud engineering, test automation and intelligent automation intersect.</p>
+          </div>
+          <aside class="detail-panel">
+            <h3>At a glance</h3>
+            <div class="detail-row"><span>Current role</span><span>R&amp;D Automation &amp; DevOps Engineer</span></div>
+            <div class="detail-row"><span>Location</span><span>Dresden, Germany</span></div>
+            <div class="detail-row"><span>Core language</span><span>Python</span></div>
+            <div class="detail-row"><span>Primary focus</span><span>DevOps &amp; Test Automation</span></div>
+            <div class="detail-row"><span>Additional focus</span><span>Agentic AI &amp; orchestration</span></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">Selected work</div>
+            <h2 class="section-title">Engineering projects</h2>
+          </div>
+          <p class="section-lead">A selection of automation and engineering work, described at a high level without disclosing proprietary implementation details.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <span class="project-number">PROJECT 01</span>
+            <h3>Agentic DevOps Pipeline Automation</h3>
+            <p>Designed a Python-based agentic automation framework with multi-tool orchestration to analyse Azure DevOps pipeline executions, identify failures and support troubleshooting.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Agentic AI</span><span class="tag">Azure DevOps</span><span class="tag">Orchestration</span></div>
+          </article>
+          <article class="project-card">
+            <span class="project-number">PROJECT 02</span>
+            <h3>Azure DevOps Agent Health Dashboard</h3>
+            <p>Built a live dashboard using Python and Flask to provide visibility into Azure DevOps agent health and status, hosted locally and served over HTTPS.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Azure DevOps</span><span class="tag">HTTPS</span></div>
+          </article>
+          <article class="project-card">
+            <span class="project-number">PROJECT 03</span>
+            <h3>CSCL Phase Sync Test Automation</h3>
+            <p>Designed an end-to-end, orchestrated test workflow using Python and LabVIEW to automate phase-sync testing, replace manual execution and improve repeatability.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">LabVIEW</span><span class="tag">Test Automation</span><span class="tag">Orchestration</span></div>
+          </article>
+          <article class="project-card">
+            <span class="project-number">PROJECT 04</span>
+            <h3>CI/CD &amp; pytest Test Automation</h3>
+            <p>Maintain and enhance Python/pytest-based test suites, manage code changes through Git and validate automated test execution through Azure DevOps pipelines.</p>
+            <div class="tags"><span class="tag">pytest</span><span class="tag">Python</span><span class="tag">Git</span><span class="tag">CI/CD</span></div>
+          </article>
+          <article class="project-card">
+            <span class="project-number">PROJECT 05</span>
+            <h3>DevOps Agent &amp; Vivado Workflow Automation</h3>
+            <p>Developed Ansible-based automation for Azure DevOps agents and enhanced Vivado workflows, including passwordless sudo configuration to support high-performance streaming.</p>
+            <div class="tags"><span class="tag">Ansible</span><span class="tag">Azure DevOps</span><span class="tag">Vivado</span><span class="tag">Automation</span></div>
+          </article>
+          <article class="project-card">
+            <span class="project-number">PROJECT 06</span>
+            <h3>Cross-platform Test Automation</h3>
+            <p>Created and maintained automated test suites for desktop, web and mobile applications, with regression testing integrated into GitLab CI/CD pipelines.</p>
+            <div class="tags"><span class="tag">Ranorex</span><span class="tag">Selenium</span><span class="tag">GitLab CI/CD</span><span class="tag">Regression Testing</span></div>
+          </article>
+        </div>
+        <p class="privacy-note">Project summaries are intentionally high-level. Proprietary code, internal dashboards, customer information and confidential implementation details are not published.</p>
+      </section>
+
+      <section id="experience">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">Career</div>
+            <h2 class="section-title">Experience</h2>
+          </div>
+          <p class="section-lead">Experience across R&amp;D automation, DevOps, software quality, freelance engineering and robotics.</p>
+        </div>
+        <div class="experience-list">
+          <article class="experience-card">
+            <div class="experience-top">
+              <div><h3>R&amp;D, Automation and DevOps Engineer</h3><div class="company">NI (National Instruments) · Part-time</div></div>
+              <div class="meta">Jul 2025 – Present<br>Dresden, Germany · On-site</div>
+            </div>
+            <ul>
+              <li>Maintain and optimize Azure DevOps pipelines, improving CI/CD reliability, efficiency and software delivery workflows.</li>
+              <li>Designed and implemented a Python-based agentic automation framework with multi-tool orchestration to analyse pipeline executions, detect failures and accelerate troubleshooting.</li>
+              <li>Developed a live Azure DevOps agent health dashboard using Python and Flask, hosted locally and served over HTTPS.</li>
+              <li>Develop and maintain Ansible-based automation for Azure DevOps agents and enhance Vivado workflows, including passwordless sudo configuration for high-performance streaming.</li>
+              <li>Maintain and enhance Python/pytest-based test suites, implementing bug fixes and improvements, managing changes through Git and validating test execution through Azure DevOps pipelines.</li>
+              <li>Designed and delivered an end-to-end CSCL Phase Sync automation solution using Python and LabVIEW, replacing manual execution with an orchestrated, repeatable workflow.</li>
+            </ul>
+          </article>
+
+          <article class="experience-card">
+            <div class="experience-top">
+              <div><h3>Software DevOps Engineer | Automation Specialist</h3><div class="company">Upwork · Freelance · Top Rated Plus</div></div>
+              <div class="meta">Aug 2016 – Apr 2024<br>Freelance</div>
+            </div>
+            <ul>
+              <li>Delivered freelance work across software test automation, DevOps, user acceptance testing (UAT) and API testing.</li>
+              <li>Supported automation and software delivery workflows for client projects, adapting test and engineering solutions to project requirements.</li>
+              <li>Worked on agentic AI workflows and orchestration for automation use cases.</li>
+            </ul>
+          </article>
+
+          <article class="experience-card">
+            <div class="experience-top">
+              <div><h3>Test Automation &amp; DevOps</h3><div class="company">Idera, Inc. · Full-time · Remote</div></div>
+              <div class="meta">Feb 2021 – Sep 2023<br>Austin, Texas, United States</div>
+            </div>
+            <ul>
+              <li>Authored Ranorex test suites and test cases for desktop, web and mobile applications, validating test scripts and application behaviour end to end.</li>
+              <li>Integrated automated regression tests into GitLab CI/CD pipelines to run with each build and support reliable releases.</li>
+              <li>Supported iOS deployments and instrumented mobile test environments, debugging device-level issues and resolving defects.</li>
+              <li>Investigated customer escalations by reproducing issues, capturing diagnostic evidence, verifying product and OS configurations, and preparing clear handoffs to Level 2 support.</li>
+              <li>Worked with .NET, C#, Java, JavaScript, Python, Selenium WebDriver, Jenkins and TeamCity across Windows, iOS, Linux and web environments.</li>
+            </ul>
+          </article>
+
+          <article class="experience-card">
+            <div class="experience-top">
+              <div><h3>Remotasks &amp; Remo Reviewer</h3><div class="company">Remotasks · Self-employed · Remote</div></div>
+              <div class="meta">Aug 2020 – Feb 2021</div>
+            </div>
+            <ul>
+              <li>Completed complex 3D technical tasks using computer-vision concepts and 3D environment understanding.</li>
+              <li>Reviewed and validated work from other contributors, checking technical correctness and adherence to quality standards.</li>
+              <li>Managed task deliverables and versioned work using Git while adapting to changing technical requirements.</li>
+            </ul>
+          </article>
+
+          <article class="experience-card">
+            <div class="experience-top">
+              <div><h3>Project Development Engineer – Student</h3><div class="company">Robociti by Popular Robotics · Work Study · Remote</div></div>
+              <div class="meta">Jun 2020 – Feb 2021<br>Beijing, China</div>
+            </div>
+            <ul>
+              <li>Programmed robots for practical applications and developed functional prototypes for hardware/software challenges.</li>
+              <li>Integrated sensors, actuators and control logic into robotic systems, then tested and refined prototypes.</li>
+              <li>Collaborated on troubleshooting and iterative design, documenting workflows and test procedures and using Git to coordinate revisions.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">Technical toolkit</div>
+            <h2 class="section-title">Skills &amp; technologies</h2>
+          </div>
+          <p class="section-lead">A practical mix of DevOps, cloud and infrastructure automation, programming, test engineering and AI.</p>
+        </div>
+        <div class="skills-layout">
+          <div class="skill-group"><h3>DevOps &amp; Cloud</h3><div class="skill-cloud"><span class="tag">Azure DevOps</span><span class="tag">AWS</span><span class="tag">Terraform</span><span class="tag">Ansible</span><span class="tag">CI/CD</span><span class="tag">GitLab CI</span><span class="tag">Jenkins</span><span class="tag">TeamCity</span><span class="tag">Docker</span></div></div>
+          <div class="skill-group"><h3>Programming &amp; Development</h3><div class="skill-cloud"><span class="tag">Python</span><span class="tag">C#</span><span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">.NET</span><span class="tag">Flask</span><span class="tag">REST APIs</span><span class="tag">Git</span></div></div>
+          <div class="skill-group"><h3>Test &amp; Quality Engineering</h3><div class="skill-cloud"><span class="tag">pytest</span><span class="tag">Ranorex</span><span class="tag">Selenium WebDriver</span><span class="tag">API Testing</span><span class="tag">UAT</span><span class="tag">Regression Testing</span><span class="tag">LabVIEW</span><span class="tag">Test Automation</span></div></div>
+          <div class="skill-group"><h3>AI &amp; Engineering Automation</h3><div class="skill-cloud"><span class="tag">Agentic AI</span><span class="tag">Multi-tool Orchestration</span><span class="tag">Computer Vision</span><span class="tag">Workflow Automation</span><span class="tag">Vivado</span><span class="tag">3D Environment Understanding</span></div></div>
+        </div>
+      </section>
+
+      <section id="education">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">Academic background</div>
+            <h2 class="section-title">Education</h2>
+          </div>
+          <p class="section-lead">Formal education in artificial intelligence and computer science.</p>
+        </div>
+        <div class="education-grid">
+          <article class="education-card">
+            <h3>Brandenburg University of Technology Cottbus–Senftenberg</h3>
+            <div class="degree">Master's in Artificial Intelligence</div>
+            <p>Artificial Intelligence</p>
+          </article>
+          <article class="education-card">
+            <h3>National University of Computer and Emerging Sciences</h3>
+            <div class="degree">Bachelor of Science in Computer Science</div>
+            <p>2017 – 2021</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="contact-box">
+          <div>
+            <div class="section-kicker">Contact</div>
+            <h2>Let's connect.</h2>
+            <p>I'm interested in opportunities across DevOps, Test Automation, Cloud Engineering and AI-driven automation. Feel free to get in touch.</p>
+          </div>
+          <a class="button button-primary" href="mailto:nadia.abbas.beekay@gmail.com">Email Nadia <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Nadia Abbas · DevOps, Test Automation &amp; AI</span>
+      <div class="footer-links">
+        <a href="https://github.com/nadiaabbasbj/" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/nadia-abbas-ai/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:nadia.abbas.beekay@gmail.com">Email</a>
       </div>
-    </section>
-
-    <section id="contact">
-      <h2>Let's connect</h2>
-      <p class="section-intro">
-        I'm interested in opportunities involving DevOps, Test
-        Automation, Cloud Engineering and AI-driven automation.
-      </p>
-      <div class="buttons">
-        <a class="button" href="mailto:nadia.abbas.beekay@gmail.com">Contact me</a>
-        <a class="button secondary" href="https://www.linkedin.com/in/https://www.linkedin.com/in/nadia-abbas-ai/">LinkedIn</a>
-      </div>
-    </section>
-
-    <footer>
-      © 2026 Nadia Abbas · Engineering, Automation & AI
-    </footer>
-  </div>
+    </div>
+  </footer>
 </body>
 </html>
